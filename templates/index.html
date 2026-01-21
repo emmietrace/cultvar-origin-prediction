@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VinoClassify | Wine Origin Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <div class="glass-card">
+            
+            <div class="left-panel">
+                <div class="brand">
+                    <span class="logo">🍇</span>
+                    <h1>VinoClassify</h1>
+                </div>
+                <div class="hero-content">
+                    <h2>Discover the Origin</h2>
+                    <p>Advanced AI analysis of chemical profiles to determine wine cultivar origin with high precision.</p>
+                </div>
+                <div class="footer">
+                    <small>Powered by Support Vector Machines (SVM)</small>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <form action="/" method="post">
+                    <h3>Chemical Profile Analysis</h3>
+                    
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label>Alcohol</label>
+                            <input type="number" step="0.01" name="alcohol" placeholder="e.g. 13.5" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Flavanoids</label>
+                            <input type="number" step="0.01" name="flavanoids" placeholder="e.g. 2.05" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Color Intensity</label>
+                            <input type="number" step="0.01" name="color_intensity" placeholder="e.g. 4.5" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Hue</label>
+                            <input type="number" step="0.001" name="hue" placeholder="e.g. 1.05" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Proline</label>
+                            <input type="number" step="1" name="proline" placeholder="e.g. 750" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Magnesium</label>
+                            <input type="number" step="1" name="magnesium" placeholder="e.g. 98" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="predict-btn">Identify Cultivar</button>
+                </form>
+
+                {% if prediction_text %}
+                <div class="result-box">
+                    <h4>Result: {{ prediction_text }}</h4>
+                    <p>{{ confidence_text }}</p>
+                </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

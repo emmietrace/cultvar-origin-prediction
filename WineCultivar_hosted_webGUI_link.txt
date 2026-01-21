@@ -1,0 +1,22 @@
+Name: Emmanuel Okolo
+Matric Number: 23CG034116
+Machine Learning Algorithm Used: Support Vector Machine (SVM)
+Model persistence method used: Joblib (Scikit-Learn Pipeline)
+Live URL of the hosted application: [INSERT RENDER LINK]
+GitHub repository link: [INSERT GITHUB LINK]
+
+=========================================
+PROJECT DOCUMENTATION
+=========================================
+1. Overview:
+   - Predicts wine cultivar (1, 2, or 3) based on chemical features.
+   - Selected Features: Alcohol, Flavanoids, Color Intensity, Hue, Proline, Magnesium.
+
+2. Reproducibility:
+   - Model training notebook (model_building.ipynb) includes robust data loading (Drive/Local/Sklearn).
+   - Preprocessing is handled via an Sklearn Pipeline (StandardScaler + SVC) saved in the .pkl file.
+   - App uses 'debug=False' for production safety.
+
+3. How to Run:
+   - pip install -r requirements.txt
+   - python app.py
